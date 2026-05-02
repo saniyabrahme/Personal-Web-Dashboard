@@ -1,0 +1,153 @@
+body {
+    height: 97vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #061529;
+  }
+  
+  .main-container {
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+    width: 400px;
+    gap: 50px;
+  }
+  
+  .top-part {
+    height: 80px;
+    background-color: #a5d3fb;
+    border-radius: 15px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  }
+  
+  .to-do-part {
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    background-color: #ffffff;
+    max-height: 400px;
+    overflow-y: auto
+  }
+  
+  ::-webkit-scrollbar {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    width: 10px;
+  }
+  
+  
+  ::-webkit-scrollbar-track {
+    background: #e0e0e0;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+  
+  /* Customize the thumb */
+  ::-webkit-scrollbar-thumb {
+    background: #3b5998;
+    border-radius: 10px;
+  }
+  
+  /* On hover, change the thumb color */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b9dc3;
+  }
+  
+  
+  
+  .to-do-list {
+    height: 70px;
+    border-bottom: 1px solid #e6e6e6;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    text-transform: capitalize;
+  }
+  
+  .new-to-do {
+    height: 70px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .add-new {
+   margin: 0px;
+   margin-top: 2px;
+   background: none; 
+   border: none; 
+   padding: 0;
+   cursor: pointer;
+  }
+  
+  .add-item {
+    width: 50%;
+    height: 50px;
+    border: none;
+    border-bottom: none;
+    font-size: 1rem;
+  }
+  
+  .add-item:focus {
+    border: none;
+    outline: none;
+  }
+  
+  .checkbox {
+    margin: 0px;
+    margin-top: 3px;
+    margin-right: 15px;
+    margin-left: 18px;
+    height: 17px;
+    width: 17px;
+  }
+  
+  .delbutton {
+    background-color: #ffffff;
+    border: none;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+  }
+
+  /* Priority tag inside the task item */
+.priority-dropdown {
+    font-size: 0.9rem;
+    margin-right: auto;
+    margin-left: 5px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+  
+  /* Priority color coding */
+.priority-dropdown.low {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  
+.priority-dropdown.medium {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+  
+.priority-dropdown.high {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  

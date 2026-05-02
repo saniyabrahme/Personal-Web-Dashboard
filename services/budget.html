@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #a1c1f2;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            background: rgb(218, 238, 249);
+        }
+        h1 {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+            background: rgb(23, 89, 127);
+            color: white;
+            border-radius: 10px;
+        }
+        .inputs {
+    /* existing styles */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: #fafafa;
+    width: 90%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+        input, button {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: rgb(23, 89, 127);
+            color: white;
+            cursor: pointer;
+        }
+        .summary {
+            display: flex;
+            justify-content: space-between;
+            width: 90%;
+        }
+        .card {
+    flex: 1;
+    padding: 20px;
+    background: rgb(23, 89, 127);
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Enhanced */
+    margin: 5px;
+}
+
+table {
+    width: 90%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: rgb(23, 89, 127);
+            color: white;
+        }
+        .edit-btn, .delete-btn {
+            cursor: pointer;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 3px;
+        }
+        .edit-btn {
+            background: #28a745;
+            color: white;
+        }
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <form class="container" action = "../php/budget.php" method = "post" onsubmit="return handleFormSubmit(event)">
+        <h1>Budget Tracker</h1>
+
+        <div class="inputs">
+            <label>Your Budget:</label>
+            <input type="number" id="budget-input" placeholder="Enter Your Budget" name = "budget">
+            <button type = "submit" onclick="setBudget()" name = "submitBudget">Calculate</button>
+
+            <label>Expenses Details:</label>
+            <input type="text" id="expense-desc" placeholder="Enter Your Expenses Desc!" name = "expenseDesc">
+            <input type="number" id="expense-amount" placeholder="Expenses Amount!" name = "expenseAmount">
+            <button type = "submit" onclick="addExpense()" name = "addExpense">Add Expenses</button>
+        </div>
+
+        <div class="summary">
+            <div class="card">
+                <h2>Rs. <span id="budget">0</span></h2>
+                <p>Budget</p>
+            </div>
+            <div class="card">
+                <h2>Rs. <span id="expenses">0</span></h2>
+                <p>Expenses</p>
+            </div>
+            <div class="card">
+                <h2>Rs. <span id="balance">0</span></h2>
+                <p>Balance</p>
+            </div>
+        </div>
+
+        <h2 style="width: 90%; background:rgb(23, 89, 127);  color: white; padding: 10px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);text-align: center;
+">Budget Details</h2>
+        <table id = "expense-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="expense-table"></tbody>
+        </table>
+    </form>
+
+    <script>
+        let budget = 0;
+        let totalExpenses = 0;
+        let expenses = [];
+
+        function setBudget() {
+            budget = parseFloat(document.getElementById("budget-input").value);
+            document.getElementById("budget").innerText = budget.toFixed(2);
+            updateBalance();
+            return true;
+        }
+
+        function addExpense() {
+            let desc = document.getElementById("expense-desc").value;
+            let amount = parseFloat(document.getElementById("expense-amount").value);
+
+            if (desc && amount && amount > 0) {
+                expenses.push({ desc, amount });
+                totalExpenses += amount;
+                updateTable();
+                updateBalance();
+            }
+        }
+
+        function updateTable() {
+            let table = document.getElementById("expense-table");
+            table.innerHTML = "";
+            expenses.forEach((expense, index) => {
+                let row = `<tr>
+                    <td>${index + 1}</td>
+                    <td>${expense.desc}</td>
+                    <td>Rs. ${expense.amount.toFixed(2)}</td>
+                    <td>
+                        <button class="edit-btn" onclick="editExpense(${index})">Edit</button>
+                        <button class="delete-btn" onclick="deleteExpense(${index})">Delete</button>
+                    </td>
+                </tr>`;
+                table.innerHTML += row;
+            });
+            document.getElementById("expenses").innerText = totalExpenses.toFixed(2);
+        }
+
+        function updateBalance() {
+            let balance = budget - totalExpenses;
+            document.getElementById("balance").innerText = balance.toFixed(2);
+        }
+
+        function editExpense(index) {
+            let newAmount = parseFloat(prompt("Enter new amount:", expenses[index].amount));
+            if (newAmount && newAmount > 0) {
+                totalExpenses -= expenses[index].amount;
+                expenses[index].amount = newAmount;
+                totalExpenses += newAmount;
+                updateTable();
+                updateBalance();
+            }
+        }
+
+        function deleteExpense(index) {
+            totalExpenses -= expenses[index].amount;
+            expenses.splice(index, 1);
+            updateTable();
+            updateBalance();
+        }
+    </script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Fetch the budget data
+        fetch('../php/getBudgetData.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    console.error('Error:', data.error);
+                    return;
+                }
+    
+                document.getElementById('budget').innerText = data.total_budget;
+                document.getElementById('expenses').innerText = data.total_expenses;
+                document.getElementById('balance').innerText = data.remaining_balance;
+            })
+            .catch(error => console.error('Fetch error:', error));
+    
+        // Fetch the expenses data
+        fetch('../php/getExpenses.php')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    console.error('Error:', data.error);
+                    return;
+                }
+    
+                let table = document.getElementById('expense-table');
+                // table.innerHTML = ""; // Clear the table
+    
+                // Loop through each expense and add a new row to the table
+                data.forEach((expense, index) => {
+                    console.log(expense.amount, typeof expense.amount);
+                    let row = `<tr>
+                        <td>${index + 1}</td>
+                        <td>${expense.description}</td>
+                        <td>Rs. ${expense.amount}</td>
+                        <td>
+                            <button class="edit-btn" onclick="editExpense(${index})">Edit</button>
+                            <button class="delete-btn" onclick="deleteExpense(${index})">Delete</button>
+                        </td>
+                    </tr>`;
+                    table.innerHTML += row;
+                });
+            })
+            .catch(error => console.error('Fetch error:', error));
+    });
+    </script>
+    
+    
+
+</body>
+</html>
+

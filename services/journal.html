@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel = "stylesheet" href = "../css/journal.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka&display=swap" rel="stylesheet">
+</head>
+<body>
+    <form class = "left" method = "POST" action = "../php/journal.php">
+        <div class = "toppart">
+            <div class = "go-back">
+                <a href = "app.html" style="text-decoration: none; color: blackq;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="currentColor" class="bi bi-arrow-left-circle" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-4.5-.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"/>
+                    </svg>
+                </a>
+            </div>
+            <div class = "dark-mode">
+                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="currentColor" class="profile-icon bi bi-circle-half" viewBox="0 0 16 16">
+                    <path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/>
+                </svg>
+            </div>
+        </div>
+        <div class = "bottompart">
+            <div class = "search-div" id = "searchDiv">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="search-icon bi bi-search" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                </svg>
+                <input type="text" class = "search" placeholder= "Search for a Memory" id = "searchInput">
+                <button id = "searchBtn" class = "memory-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#848484" class="bi bi-arrow-right" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/>
+                    </svg>
+                </button>
+            </div>
+            <div class = "journal" id = "journal">
+                <!-- <div class = "journal-entries">1</div>
+                <div class = "journal-entries">2</div>
+                <div class = "journal-entries">3</div>
+                <div class = "journal-entries">4</div>
+                <div class = "journal-entries">5</div>
+                <div class = "journal-entries">6</div>                 <div class = "journal-entries">5</div>
+                <div class = "journal-entries">7</div> 
+                <div class = "journal-entries">8</div>
+                <div class = "journal-entries">9</div>  -->
+            </div>
+        </div>
+    </form>
+    <!-- <div class= "middle"></div> -->
+    <form class = "right" method = "POST" action = "../php/journal.php" id = "right">
+        <div class = "container">
+            <div class = "title">
+                <input type = "text" class = "titlebox" placeholder="Enter Title" name = "journalTitle"/>
+                <div class = "datetime">
+                    
+                </div>
+            </div>
+            <div class = "mainentry">
+                <div class = "write">
+                    <textarea class="entry" placeholder="Write About Your Day Here" name = "journalEntry"></textarea>
+                </div>
+                <div class = "controls">
+                    <div class = "back">
+                        <!-- <form action = "search.php" method = "POST"> -->
+                            <button type = "submit" name = "back" id = "prevBtn" style = "background-color: transparent; border: none; height: 100%; width: 100%; padding: 0;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="currentColor" class="bi bi-arrow-left-square" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M15 2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm11.5 5.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5z"/>
+                                </svg>
+                            </button>
+                        <!-- </form> -->
+                    </div>
+                    <div class = "submit-div">
+                        <button type = "submit" name = "submit">Add Entry</button>
+                    </div>
+                    <div class = "forward">
+                    <button type = "submit" name = "back" id = "aftBtn" style = "background-color: transparent; border: none; height: 100%; width: 100%; padding: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" fill="currentColor" class="bi bi-arrow-right-square" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M15 2a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1zM0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm4.5 5.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/>
+                        </svg>
+                    </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+<script>
+    let originalEntries = [];
+    var currentIndex = 0;
+
+    window.onload = function () {
+        fetchJournalEntries(); // Initial fetch
+    };
+
+    function fetchJournalEntries() {
+        fetch('../php/journal.php')
+            .then(response => response.json())
+            .then(data => {
+                console.log('Response Data:', data);
+                originalEntries = data;
+                displayJournalEntries(data);
+                    console.log(originalEntries);
+            })
+            .catch(error => {
+                console.error('Fetch error:', error);
+            });
+    }
+
+    function displayJournalEntries(entries) {
+        const container = document.getElementById('journal');
+        container.innerHTML = "";
+
+        if (entries.length === 0) {
+            container.innerHTML = `<div class="journal-entries">No journal entries yet.</div>`;
+            return;
+        }
+
+        entries.forEach(entry => {
+            const div = document.createElement('div');
+            div.className = 'journal-entries';
+            div.setAttribute('data-id', entry.entry_id);
+            div.innerHTML = `
+                <div class="journal-side-title">${entry.title}</div>
+                <div class="journal-side-date">${entry.created_at}</div>
+            `;
+
+            div.addEventListener('click', function () {
+                loadEntryToForm(entry);
+            });
+
+            container.appendChild(div);
+        });
+    }
+
+    function loadEntryToForm(entry) {
+        document.querySelector('input[name="journalTitle"]').value = entry.title;
+        document.querySelector('textarea[name="journalEntry"]').value = entry.content;
+
+        const rightDiv = document.querySelector('.right');
+
+        // Remove existing hidden input if any
+        const existingInput = rightDiv.querySelector('input[name="entry_id"]');
+        if (existingInput) {
+            existingInput.remove();
+        }
+
+        // Add a hidden input with the entry ID
+        const hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = 'entry_id';
+        hiddenInput.value = entry.entry_id;
+        rightDiv.appendChild(hiddenInput);
+
+        // const hiddenInputID = document.createElement('input');
+        // hiddenInputID.type = 'hidden';
+        // hiddenInputID.name = 'indexArray';
+        // hiddenInputID.value = currentIndex;
+        // rightDiv.appendChild(hiddenInputID);
+    }
+
+    // Search button logic
+    document.getElementById('searchBtn').addEventListener('click', function (event) {
+        event.preventDefault();
+
+        const query = document.getElementById('searchInput').value.trim();
+
+        if (query === '') {
+            displayJournalEntries(originalEntries);
+            return;
+        }
+
+        fetch('../php/search.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'query=' + encodeURIComponent(query)
+        })
+            .then(res => res.json())
+            .then(data => {
+                const resultsDiv = document.getElementById('journal');
+                resultsDiv.innerHTML = '';
+
+                if (data.length === 0) {
+                    resultsDiv.innerHTML = '<p>No matching entries found.</p>';
+                } else {
+                    data.forEach(entry => {
+                        const div = document.createElement('div');
+                        div.classList.add('journal-entries');
+                        div.setAttribute('data-id', entry.entry_id);
+                        div.innerHTML = `
+                            <div class="journal-side-title">${entry.title}</div>
+                            <div class="journal-side-date">${entry.created_at}</div>
+                        `;
+                        div.addEventListener('click', function () {
+                            loadEntryToForm(entry);
+                        });
+                        resultsDiv.appendChild(div);
+                    });
+                }
+            })
+            .catch(err => {
+                console.error('Search failed:', err);
+            });
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', function (event) {
+    event.preventDefault();
+
+    // Get the current entry_id from the hidden input
+    // let currentEntryId = parseInt(document.querySelector('input[name="entry_id"]').value, 10);
+    // console.log('Current Entry ID from hidden input:', currentEntryId);
+
+    // Find the current entry in the originalEntries based on entry_id
+    // let currentEntry = originalEntries.find(entry => entry.entry_id === currentEntryId);
+    let currentEntry = document.querySelector('input[name="entry_id"]').value;
+
+    if (!currentEntry) {
+        console.log("Current entry not found. Original entries:");
+        console.log(originalEntries);
+        return;
+    }
+
+    // Find the previous entry (the one that comes before currentEntry in the originalEntries array)
+    let prevEntry = null;
+
+    for (let i = 0; i < originalEntries.length; i++) {
+        if (originalEntries[i].entry_id === currentEntry) {
+            console.log('Current entry found at index:', i);
+            // When we find the current entry, we look for the previous one
+            if (i > 0) {
+                prevEntry = originalEntries[i + 1];
+                console.log('Previous entry found:', prevEntry);
+            }
+            break;
+        }
+    }
+
+    if (prevEntry) {
+        // Load the previous entry into the form
+        console.log('Loading previous entry into form...');
+        loadEntryToForm(prevEntry);
+
+        // Update the hidden input with the new current entry_id
+        const entryIdInput = document.querySelector('input[name="entry_id"]');
+        entryIdInput.value = prevEntry.entry_id;
+
+        // Update the indexArray hidden input (optional)
+        // const indexArrayInput = document.querySelector('input[name="indexArray"]');
+        // indexArrayInput.value = originalEntries.indexOf(prevEntry); // Update to the previous index
+    } else {
+        console.log("No previous entry available.");
+    }
+});
+
+
+document.getElementById('aftBtn').addEventListener('click', function (event) {
+    event.preventDefault();
+
+    // Get the current entry_id from the hidden input
+    // let currentEntryId = parseInt(document.querySelector('input[name="entry_id"]').value, 10);
+    // console.log('Current Entry ID from hidden input:', currentEntryId);
+
+    // Find the current entry in the originalEntries based on entry_id
+    // let currentEntry = originalEntries.find(entry => entry.entry_id === currentEntryId);
+    let currentEntry = document.querySelector('input[name="entry_id"]').value;
+
+    if (!currentEntry) {
+        console.log("Current entry not found. Original entries:");
+        console.log(originalEntries);
+        return;
+    }
+
+    // Find the previous entry (the one that comes before currentEntry in the originalEntries array)
+    let prevEntry = null;
+
+    for (let i = 0; i < originalEntries.length; i++) {
+        if (originalEntries[i].entry_id === currentEntry) {
+            console.log('Current entry found at index:', i);
+            // When we find the current entry, we look for the previous one
+            if (i > 0) {
+                prevEntry = originalEntries[i - 1];
+                console.log('Previous entry found:', prevEntry);
+            }
+            break;
+        }
+    }
+
+    if (prevEntry) {
+        // Load the previous entry into the form
+        console.log('Loading previous entry into form...');
+        loadEntryToForm(prevEntry);
+
+        // Update the hidden input with the new current entry_id
+        const entryIdInput = document.querySelector('input[name="entry_id"]');
+        entryIdInput.value = prevEntry.entry_id;
+
+        // Update the indexArray hidden input (optional)
+        // const indexArrayInput = document.querySelector('input[name="indexArray"]');
+        // indexArrayInput.value = originalEntries.indexOf(prevEntry); // Update to the previous index
+    } else {
+        console.log("No previous entry available.");
+    }
+});
+
+
+</script>
+
+
+</body>
+</html>

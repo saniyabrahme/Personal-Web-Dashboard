@@ -1,0 +1,346 @@
+body, .ver-div, .main-body, .dashboard, .heading, .box, .side-divs, .side-heading, .music-controller, .song-photo, .controls, .volume, .bar, .song-title {
+    display: flex;
+    flex-direction: row;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    padding: 0;
+    margin: 0;
+    background-color: #cfe6f8;
+}
+
+.ver-div {
+    height: 100%;
+    width: 20%;
+    background-color: #cfe6f8;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+}
+
+.ver-div-dark {
+    background-color: #1d2332;
+}
+
+.side-divs, .side-heading {
+    height: 50px;
+    width: 80%;
+    background-color: #88888800;
+    align-items: center;
+    justify-content: center;
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+    font-size: 1rem;
+    color: #37474F;
+}
+
+.side-divs-dark {
+    color: #E5E7EB;
+}
+
+.side-heading {
+    margin-top: 40px;
+    margin-bottom: 20px;
+    background-color:#88888800;
+    font-size: 2rem;
+    font-family: "Handlee", cursive;
+    font-weight: 500;
+    font-style: normal;
+    color: #1E3A5F;
+    height: fit-content;
+    text-align: center;
+    border-bottom: 1px solid #03162e;
+    padding-bottom: 30px;
+}
+
+.side-heading-dark {
+    color: #dce6fa;
+    border-bottom: 1px solid #dce6fa;
+}
+
+.side-clickable {
+    cursor: pointer;
+    transition: all 0.5s ease;
+    border-radius: 40px;
+}
+
+.side-clickable:hover {
+    background-color: #a7d9fe;
+}
+
+.side-clickable-dark:hover {
+    background-color: #223055;
+}
+
+.profile-icon {
+    margin-right: 10px;
+}
+
+.main-body {
+    height: 100%;
+    width: 80%;
+    background-color: #f4f7fb;
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.401);
+    align-items: center;
+    flex-direction: column;
+}
+
+.body-dark {
+    background: rgba(40, 40, 40, 0.9);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard {
+    height: 300px;
+    width: 1028px;
+    margin-top: 0%;
+    flex-direction: row;
+    gap: 40px;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 3%;
+    border-top: 1px solid black;
+    overflow-y: auto;
+    white-space: nowrap;
+}
+
+.dashboard-dark {
+    border-top: 1px solid #E5E7EB;;
+}
+
+.dashboard::-webkit-scrollbar {
+    height: 8px;
+}
+
+.dashboard::-webkit-scrollbar-track {
+    background: #e5e5e5;
+    border-radius: 10px;
+}
+
+.dashboard::-webkit-scrollbar-thumb {
+    background: #c6c6c6;
+    border-radius: 3px;
+}
+
+.dashboard::-webkit-scrollbar-thumb:hover {
+    background: #bbbbbb;
+}
+
+.box {
+    height: 225px;
+    width: 225px;
+    background-color: #dfdfdf;
+    border-radius: 12px;
+    flex-shrink: 0;
+    transition: all 0.5s ease;
+    box-shadow: rgba(0, 0, 0, 0.2);
+    border: 1px solid #b3b3b3;
+}
+
+.box-dark {
+    background-color: #6b8ec7;
+    border: 1px solid #374151;
+}
+
+.box:hover {
+    background-color: #bbc9d5;
+    box-shadow: 0px 4px 15px rgba(142, 202, 230, 0.3);
+    border: 1px solid #8a9299;
+}
+
+.box-dark:hover {
+    background-color: #3d5479;
+    border: 1px solid #374151;
+    box-shadow: 0px 4px 15px rgba(60, 127, 158, 0.3);
+}
+
+.heading {
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+    font-style: normal;
+    font-size: 2.5rem;
+    margin-top: 4%;
+    color: #1E3A5F;
+}
+
+.heading-dark {
+    color: #E5E7EB;
+}
+
+.music-controller {
+    width: 90%;
+    height: 60px;
+    background-color: #a9c9da;
+    margin-top: auto;
+    margin-bottom: 50px;
+    border-radius: 15px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-controller-dark {
+    background-color: #1A365D;
+}
+
+.song-photo {
+    height: 90%;
+    width: 10%;
+    background-color: #88888800;
+    flex-direction: row;
+    align-items: center;
+}
+
+.song-icon {
+    height:85%;
+    width: 45%;
+    background-color: #000000;
+    margin-left: 20px;
+}
+
+.song-title {
+    height: 90%;
+    width: 10%;
+    background-color: #d4bebe00;
+    flex-direction: row;
+    align-items: center;
+    color: #3A506B;
+}
+
+.song-title-dark {
+    color: #E5E7EB;
+}
+
+.controls {
+    height: 90%;
+    width: 15%;
+    background-color: #88888800;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar {
+    height: 15%;
+    width: 55%;
+    background-color: #35637c;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.bar-dark {
+    background-color: #3B82F6;
+}
+
+.volume {
+    height: 90%;
+    width: 5%;
+    background-color: #88888800;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.music-controls-dark {
+    fill: #c5cfee;
+}
+
+
+@media (max-width: 768px) {
+    .box {
+        height: 100px;
+        width: 100px;
+    }
+    .dashboard {
+        height: 180px;
+        width: 468px;
+        margin-top: 5%;
+        gap: 20px
+    }
+    .heading {
+        font-family: 'Montserrat', sans-serif;
+        margin-top: 8%;
+        font-size: 2rem;
+    }
+    .ver-div {
+        width: 30%;
+    }
+    .main-body {
+        width: 70%;
+    }
+    .music-controller {
+        width: 95%;
+        height: 50px;
+    }
+    
+    .music-controls {
+        height: 20px;
+        width: 20px;
+    }
+
+    .song-photo {
+        height: 90%;
+        width: 10%;
+        background-color: #88888800;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+    }
+    
+    .song-icon {
+        height:85%;
+        width: 80%;
+        background-color: #000000;
+        margin: 0;
+    }
+    
+    .song-title {
+        height: 90%;
+        width: 10%;
+        background-color: #d4bebe00;
+        flex-direction: row;
+        align-items: center;
+        color: #3A506B;
+    }
+    
+    .controls {
+        height: 90%;
+        width: 20%;
+        background-color: #88888800;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .bar {
+        height: 15%;
+        width: 50%;
+        background-color: #35637c;
+        flex-direction: row;
+        align-items: center;
+        border-radius: 10px;
+    }
+    
+    .volume {
+        height: 90%;
+        width: 5%;
+        background-color: #88888800;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+    }
+}

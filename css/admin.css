@@ -1,0 +1,200 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f1f4f9;
+}
+  
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+  
+.sidebar {
+    background-color: #d2e6f8;
+    padding: 2rem;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+  
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+  
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+  
+.sidebar li {
+    margin: 1rem 0;
+}
+  
+.sidebar a {
+    color: #222;
+    text-decoration: none;
+}
+  
+.sidebar a:hover {
+    text-decoration: underline;
+}
+  
+.sidebar .info {
+    font-size: 0.9rem;
+    color: #444;
+    text-align: center;
+    margin-top: auto;
+}
+  
+.dark-mode-toggle {
+    margin-top: 1rem;
+}
+  
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+  
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+  
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0;
+    right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+  
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+  
+input:checked + .slider {
+    background-color: #4f83cc;
+}
+  
+input:checked + .slider:before {
+    transform: translateX(18px);
+}
+  
+.main-content {
+    flex-grow: 1;
+    padding: 2rem;
+    background-color: #edf2f7;
+}
+  
+.main-content h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #223;
+}
+  
+.top-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+  
+.top-bar input {
+    flex: 1;
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+  
+.top-bar button {
+    padding: 0.6rem 1.2rem;
+    background-color: #4f83cc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+  
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+  
+.card {
+    background-color: #dcdcdc;
+    padding: 1.2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+  
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+  
+.dashboard-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+  
+.dashboard-sections section {
+    background-color: #dcdcdc;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+  
+.activity-log ul {
+    padding-left: 1.2rem;
+}
+  
+.quick-actions button {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.5rem 1rem;
+    width: 100%;
+    border: none;
+    background-color: #4f83cc;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ✅ Tick Overlay Style */
+.tick-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.tick-overlay span {
+    font-size: 6rem;
+    color: #4CAF50;
+    background: white;
+    padding: 2rem;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}

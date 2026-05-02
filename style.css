@@ -1,0 +1,164 @@
+body, .login-container, .left, .right, .login, .photo-div, .username-div, .password-div, .button-div, .extra-div, .input-element, .submit-element, .checkbox, .error {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+}
+
+.login-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.left {
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(to right, #110e24, #1B1039); 
+    backdrop-filter: blur(10px);
+}
+
+.left-dark {
+    background: #F4F7FB !important;
+}
+
+.right {
+    width: 30%;
+    height: 100%;
+    background: #1B1039;
+    position: relative;
+    overflow: hidden;
+    box-shadow: -10px 0px 25px rgba(23, 23, 23, 0.6);
+}
+
+.right-dark {
+    background: #CFE6F8 !important;
+    box-shadow: -10px 0px 25px rgba(185, 185, 185, 0.6);
+}
+
+/* .right::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(ellipse at center, rgba(255, 0, 255, 0.3) 0%, rgba(142, 0, 255, 0.2) 40%, rgba(90, 0, 142, 0.1) 60%, transparent 80%);
+    border-radius: 50%;
+    filter: blur(40px);
+    z-index: 0;
+} */
+
+.login {
+    height: 80%;
+    width: 100%;
+    background-color: transparent;
+    flex-direction: column;
+    gap: 4%;
+}
+
+.photo-div {
+    width: 25%;
+    height: fit-content;
+    background-color: transparent;
+}
+.username-div {
+    width: 70%;
+    height: 10%;   
+    background-color: transparent;
+    border: 1px solid #cfd9f7;
+    border-radius: 50px;
+}
+.password-div {
+    width: 70%;
+    height: 10%;
+    background-color: transparent;
+    border: 1px solid #cfd9f7;
+    border-radius: 50px;
+}
+.username-div-dark {
+    border: 1px solid rgb(57, 57, 57);
+}
+.inside-img {
+    padding-left: 10px;
+}
+.inside-img-dark {
+    fill: black;
+}
+.button-div {
+    width: 70%;
+    height: 22%;
+    gap: 20px;
+    background-color: transparent;
+    flex-direction: column;
+} 
+.extra-div { 
+    width: 70%;
+    height: 10%;
+    background-color: transparent;
+    justify-content: space-between;
+    color: #ffffff;
+    font-family: "Fredoka", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+      "wdth" 100;
+      font-size: 0.8rem;
+}
+.extra-div-dark {
+    color: black;
+}
+.checkbox {
+    appearance: none;
+    border: 1px solid white;
+    height: 14px;
+    width: 14px;
+}
+.checkbox-dark {
+    border: 1px solid black;
+}
+.checkbox:checked::after {
+    content: "✔";
+    color: white;
+}
+.checkbox-dark:checked:after {
+    color: black;
+}
+.input-element, .submit-element {
+    height: 100%;
+    width: 100%;
+    /* border: 1px solid #cfd9f7; */
+    border: none;
+    outline: none;
+    /* background-color: rgba(255, 255, 255, 0.08); */
+    background-color: transparent;
+    padding-left: 10px;
+    color: #ffffff;
+}
+.submit-element {
+    /* background-color: #FF05A2; */
+    background: linear-gradient(to right, #FF0080, #FF4D4D); 
+    border: none;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    text-decoration: none;
+}
+a:active, a:visited {
+    text-decoration: none; 
+}
+input:active, input:visited {
+    text-decoration: none; 
+}
+.submit-element:hover {
+    box-shadow: 0 0 15px rgba(255, 0, 128, 0.6)
+}
+.error {
+    height: 8%;
+    width: 70%;
+}
